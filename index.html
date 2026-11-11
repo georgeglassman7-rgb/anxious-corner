@@ -1893,6 +1893,11 @@ body.in-game .nav-burger,body.in-game .nav-sheet{display:none !important}
 .nav-aa{font-size:1em;font-weight:700}
 .nav-sep{height:1px;margin:.5em .3em;background:var(--panel-edge)}
 .nav-tag{margin:.8em .4em .1em;color:var(--text-dim);font-style:italic;font-size:.88em;line-height:1.5}
+/* Fan-content footer (added 2026-11-10). Ships in both copies. Hidden in game
+   mode by the body.in-game .wrap rule. Fixed base color, never retinted. */
+.fan-foot{margin:3em auto 1.5em;padding:1.2em 1em 0;max-width:60ch;border-top:1px solid var(--panel-edge);color:var(--text-dim);font-family:var(--ui-font,inherit);font-size:.86em;line-height:1.6}
+.fan-foot p{margin:0 0 .9em}
+.fan-foot a{color:var(--text);text-decoration:underline}
 .play-fab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;width:72px;height:72px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:50%;border:1.5px solid var(--jade);background:radial-gradient(circle at 35% 30%,#1d4a33,#0b1d14 70%);color:var(--jade-bright);font-family:inherit;font-size:.78em;font-weight:700;cursor:pointer;box-shadow:0 0 0 6px rgba(92,224,142,.08),0 0 26px rgba(92,224,142,.35),0 8px 18px rgba(0,0,0,.6)}
 .play-fab svg{width:30px;height:30px}
 .play-fab.live{border-color:#f3d98f;color:#f3d98f;background:radial-gradient(circle at 35% 30%,#4a3a17,#1d150a 70%);box-shadow:0 0 0 6px rgba(215,178,90,.10),0 0 26px rgba(215,178,90,.4),0 8px 18px rgba(0,0,0,.6)}
@@ -2167,6 +2172,15 @@ body.no-decks #view-showcase > :not(#noDecks):not(#showcaseConfirm){display:none
     <div id="gameBody"><div class="load-line">Pulling up chairs...</div></div>
     <div class="game-next" id="gameNext"></div>
   </div>
+
+  <!-- Fan-content footer (added 2026-11-10). Outside every friends marker, so
+       both copies carry it. Required by the Wizards Fan Content Policy. -->
+  <footer class="fan-foot" id="fanFoot">
+    <p>The Anxious Corner is free, and made by a fan.</p>
+    <p>The Anxious Corner is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Fan Content Policy</a>. Not approved or endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &copy;Wizards of the Coast LLC.</p>
+    <p>Card data and images come from <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>. Card art is by the artists credited on each card.</p>
+    <p>Your decks are saved on this device only. Card names go to Scryfall to look cards up. Nothing else is sent.</p>
+  </footer>
 
 </div>
 
@@ -12622,6 +12636,7 @@ function navSheetHTML(){
   h += '<button class="nav-item" type="button" data-nav="art"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg></span>Card art: ' + (PEEK_RANDOM ? "random printing" : "newest printing") + '</button>';
   h += '<button class="nav-item" type="button" data-nav="comfort"><span class="nav-ic nav-aa">Aa</span>Text and comfort</button>';
   h += '<p class="nav-tag">pull up a chair. your deck, your table, your corner.</p>';
+  h += '<p class="nav-tag">Unofficial fan content. Not endorsed by Wizards.</p>';
   return h;
 }
 function navOpen(){
